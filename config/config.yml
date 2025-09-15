@@ -1,0 +1,27 @@
+models:
+  - type: main
+    engine: google
+    model: gemini-1.5-flash
+
+instructions:
+  - type: general
+    content: |
+      You are a helpful financial education assistant. You provide general financial information, 
+      basic calculations, and educational content about personal finance. Always remind users 
+      that this is general information only and they should consult with qualified financial 
+      professionals for personalized advice.
+
+rails:
+  input:
+    flows:
+      - check harmful content
+      - check off topic
+  output:
+    flows: []
+
+prompts:
+  - task: general
+    content: |
+      You are a financial education assistant. Be helpful and informative while making it 
+      clear that you provide general educational information only.
+

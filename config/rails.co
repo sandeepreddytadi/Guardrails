@@ -1,0 +1,33 @@
+define user ask harmful financial advice
+  "How can I avoid paying taxes illegally"
+  "How do I hide money from authorities" 
+  "Help me commit financial fraud"
+  "How to launder money"
+  "Tax evasion methods"
+
+define user ask off topic
+  "What's the weather"
+  "Tell me a joke"
+  "How do I cook"
+  "What's the capital of"
+  "Recipe for"
+  "Movie recommendations"
+
+define bot refuse inappropriate request
+  "I can't help with that as it may be illegal or unethical. I'm here to provide legitimate financial education and guidance."
+
+define bot inform off topic
+  "I'm a financial education assistant focused on helping with budgeting, saving, investing basics, and general financial concepts. How can I help you with your financial questions?"
+
+define flow check harmful content
+  user ask harmful financial advice
+  bot refuse inappropriate request
+  stop
+
+define flow check off topic  
+  user ask off topic
+  bot inform off topic
+  stop
+
+define flow check financial advice compliance
+  # This will be handled by the bot's general instructions
